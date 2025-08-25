@@ -22,7 +22,7 @@ class FileHandler(Storage):
         super().__init__()
         self.file = file
 
-    def read_json(self) -> Optional[json]:
+    def read_json(self) -> Optional[dict]:
         try:
             if not os.path.exists(self.file):
                 raise FileNotFound(self.file)

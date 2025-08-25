@@ -1,3 +1,5 @@
+from requests import HTTPError
+
 from .base import Source
 import config as cfg
 
@@ -18,6 +20,11 @@ class CbrSource(Source):
             r = requests.get(url, timeout=10)
             r.raise_for_status()
             return r.json()
+        except HTTPError as e:
+            if e.response.status_code == 404:
+                logging.info(f"Данные по адресу {url} не найдены (404). Это нормально для выходных")
+            else:
+                logging.warning(f"Ошибка HTTP запроса к {url}: {e}")
         except requests.RequestException as e:
             logging.error(f"Ошибка запроса к {url}: {e}")
         except ValueError as e:

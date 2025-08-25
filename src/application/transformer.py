@@ -8,6 +8,8 @@ def transform_json_from_cbr(data):
         valute_data = {}
         for code, val in currency['Valute'].items():
             if code in Valute.__members__:
-                valute_data[code] = val['Value']
+                value = val.get('Value')
+                if value is not None:
+                    valute_data[code] = value
         target_currency_json[date_] = valute_data
     return target_currency_json
